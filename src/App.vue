@@ -1,10 +1,11 @@
 
 
 
-<script setup lang="ts">
 
+<script setup lang="ts">
+import { RouterView } from 'vue-router'
 </script>
 
 <template>
- <h1 class=text-red-500 text-5xl>Hola Mundo!</h1>
+  <RouterView />
 </template>
