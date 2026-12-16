@@ -9,6 +9,7 @@ const links = [
   { to: 'ejemplo-1', name: 'Ejemplo 1' },
   { to: 'ejemplo-2', name: 'Ejemplo 2' },
   { to: 'ejemplo-3', name: 'Ejemplo 3' },
+  { to: 'ejemplo-4', name: 'Ejemplo 4' },
 ]
 </script>
 
