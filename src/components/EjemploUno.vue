@@ -1,18 +1,20 @@
 
 
 <script setup lang="ts">
-import { onMounted } from "vue"
+import { onMounted, ref } from "vue"
 import { useP5 } from "../composables/useP5"
 import p5 from "p5"
+
+
+const incrementum = ref(6)
 
 const { continens } = useP5((p: p5) => {
 
   let positionX: number
-  let incrementum: number
+  let previncrementum = 6
 
   p.setup = () => {
     positionX = 400
-    incrementum = 6
     p.createCanvas(800, 600)
   }
 
@@ -22,7 +24,7 @@ const { continens } = useP5((p: p5) => {
     p.noStroke()
     p.circle(positionX, 300, 150)
 
-    positionX += incrementum
+    positionX += incrementum.value
     
     if (positionX > 925) {
       positionX = -75
@@ -31,7 +33,15 @@ const { continens } = useP5((p: p5) => {
   }
 
   p.mousePressed = () => {
-    incrementum = incrementum === 0 ? 6 : 0
+    if (p.mouseX <0 || p.mouseX > 800 || p.mouseY < 0 || p.mouseY > 600) {
+      return
+    }
+   if (incrementum.value === 0) {
+      incrementum.value = previncrementum
+    } else {
+      previncrementum = incrementum.value
+      incrementum.value = 0
+    }
   }
 
 })
@@ -49,6 +59,11 @@ onMounted(() => {
 <template>
   <div class="flex justify-center mt-6">
     <div ref="continens" class="w-fit"></div>
+  </div>
+
+  <div class="flex justify-center mt-10 items-center gap-4">
+    <label class="text-lg">Velocidad: {{ incrementum }}</label>
+    <input type="range" min="0" max="20" v-model.number="incrementum" class="w-72 h-3">
   </div>
   
 </template>
