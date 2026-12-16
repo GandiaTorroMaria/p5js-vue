@@ -4,16 +4,18 @@ import { createRouter, createWebHashHistory } from "vue-router";
 import Dashboard from "../components/Dashboard.vue";
 import EjemploUno from "../components/EjemploUno.vue";
 import EjemploDos from "../components/EjemploDos.vue";
-import plantilla from "../components/PlantillaBase.vue";
+import EjemploTres from "../components/EjemploTres.vue";
+import Plantilla from "../components/PlantillaBase.vue";
 
-export const links = [
-  { name: "Plantilla base", to: "plantilla", component: plantilla},
-  { name: "Ejemplo 1", to: "ejemplo-1", component: EjemploUno },
-  { name: "Ejemplo 2", to: "ejemplo-2", component: EjemploDos },
+const links = [
+  { label: "Plantilla base", name: "plantilla", path: "plantilla", component: Plantilla },
+  { label: "Ejemplo 1", name: "ejemplo-1", path: "ejemplo-1", component: EjemploUno },
+  { label: "Ejemplo 2", name: "ejemplo-2", path: "ejemplo-2", component: EjemploDos },
+  { label: "Ejemplo 3", name: "ejemplo-3", path: "ejemplo-3", component: EjemploTres },
 ];
 
 export const router = createRouter({
-  history: createWebHashHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(import.meta.env.BASE_URL || "/"),
   routes: [
     {
       path: "/",
@@ -21,7 +23,7 @@ export const router = createRouter({
       component: Dashboard,
       children: [
         ...links.map(route => ({
-          path: route.to,
+          path: route.path,
           name: route.name,
           component: route.component
         }))

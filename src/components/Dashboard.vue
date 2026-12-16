@@ -5,9 +5,10 @@
 import { RouterLink, RouterView } from 'vue-router'
 
 const links = [
-    { to: 'plantilla', name: 'Plantilla base' },
+  { to: 'plantilla', name: 'Plantilla base' },
   { to: 'ejemplo-1', name: 'Ejemplo 1' },
   { to: 'ejemplo-2', name: 'Ejemplo 2' },
+  { to: 'ejemplo-3', name: 'Ejemplo 3' },
 ]
 </script>
 
