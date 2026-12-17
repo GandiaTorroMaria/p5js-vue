@@ -10,8 +10,6 @@ import { onMounted, ref } from 'vue';
 const colorElectus = ref('#000000');
 const stili = ref(6);
 const purgare = ref(false);
-const color = ref('#000000');
-const grosor = ref(6);
 let sketch: p5 | null = null;
 
 const { continens } = useP5((p: p5) => {

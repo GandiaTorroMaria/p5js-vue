@@ -8,6 +8,7 @@ import EjemploTres from "../components/EjemploTres.vue";
 import Plantilla from "../components/PlantillaBase.vue";
 import EjemploCuatro from "../components/EjemploCuatro.vue";
 import EjemploCinco from "../components/EjemploCinco.vue";
+import EjemploSeis from "../components/EjemploSeis.vue";
 
 const links = [
   { label: "Plantilla base", name: "plantilla", path: "plantilla", component: Plantilla },
@@ -16,6 +17,7 @@ const links = [
   { label: "Ejemplo 3", name: "ejemplo-3", path: "ejemplo-3", component: EjemploTres },
   { label: "Ejemplo 4", name: "ejemplo-4", path: "ejemplo-4", component: EjemploCuatro },
   { label: "Ejemplo 5", name: "ejemplo-5", path: "ejemplo-5", component: EjemploCinco },
+  { label: "Ejemplo 6", name: "ejemplo-6", path: "ejemplo-6", component: EjemploSeis },
 ];
 
 export const router = createRouter({
